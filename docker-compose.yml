@@ -1,0 +1,23 @@
+services:
+  kali:
+    build: .
+    image: docker-kali
+    container_name: kali_terminal
+    tty: true
+    stdin_open: true
+    networks:
+      - pentest_net
+    environment:
+      - TERM=xterm-256color
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./scripts:/root/scripts
+      - ./loot:/root/loot
+    restart: unless-stopped
+    command: /bin/zsh -c "tail -f /dev/null"
+
+networks:
+  pentest_net:
+    driver: bridge
